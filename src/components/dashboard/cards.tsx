@@ -6,12 +6,18 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { CheckCircle2, XCircle, Wrench, Camera, TriangleAlert, Shield, Server, Zap } from "lucide-react";
-import { recentActivities, type Activity } from "@/lib/data";
+import { recentActivities, type Activity, plantZones } from "@/lib/data";
 import { PhotoAnalysisDialog } from "./photo-analysis-dialog";
 
-const statusIcons = {
-  Opérationnel: <CheckCircle2 className="text-green-500" />,
+const statusIcons: Record<string, React.ReactNode> = {
+  "Opérationnel": <CheckCircle2 className="text-green-500" />,
   "En Maintenance": <Wrench className="text-yellow-500" />,
   "Hors Ligne": <XCircle className="text-red-500" />,
 };
@@ -25,19 +31,27 @@ const criticalityColors: Record<Activity['criticality'], string> = {
 
 
 export function SystemStatusCard() {
-    const statuses = [
-        { name: "Turbine à Gaz 1 (TG1)", status: "Opérationnel" },
-        { name: "Turbine à Gaz 2 (TG2)", status: "Opérationnel" },
-        { name: "Turbine à Vapeur (TV)", status: "En Maintenance" },
-        { name: "Chaudière 1 (CR1)", status: "Opérationnel" },
-        { name: "Chaudière 2 (CR2)", status: "Hors Ligne" },
-    ];
+    const equipmentStatus: {[key: string]: "Opérationnel" | "En Maintenance" | "Hors Ligne"} = {
+        "TG1": "Opérationnel",
+        "Compresseur CR1": "Opérationnel",
+        "Système de combustion": "Opérationnel",
+        "TG2": "Opérationnel",
+        "Compresseur CR2": "Hors Ligne",
+        "TV": "En Maintenance",
+        "Générateur de vapeur": "En Maintenance",
+        "Système de refroidissement": "Opérationnel",
+        "TG": "Opérationnel"
+    };
+
+    const getEquipmentStatus = (equipmentName: string): "Opérationnel" | "En Maintenance" | "Hors Ligne" => {
+        return equipmentStatus[equipmentName] || 'Opérationnel';
+    };
 
     return (
         <div>
             <div className="flex items-start justify-between">
                 <div>
-                    <h3 className="text-lg font-semibold font-headline">État du système</h3>
+                    <h3 className="text-lg font-semibold font-headline">État du système par Zone</h3>
                     <p className="text-sm text-muted-foreground">Statut en temps réel des équipements critiques.</p>
                 </div>
                 <Badge variant="outline" className="text-green-600 border-green-600">
@@ -46,17 +60,38 @@ export function SystemStatusCard() {
                 </Badge>
             </div>
             <Separator className="my-3" />
-            <div className="space-y-3">
-                {statuses.map(item => (
-                    <div key={item.name} className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                             {(statusIcons as any)[item.status]}
-                            <span className="font-medium">{item.name}</span>
-                        </div>
-                        <span className="text-sm text-muted-foreground">{item.status}</span>
-                    </div>
+            <Accordion type="multiple" className="w-full" defaultValue={['B1']}>
+                {plantZones
+                    .filter(zone => zone.equipment.length > 0)
+                    .map(zone => (
+                    <AccordionItem value={zone.id} key={zone.id}>
+                        <AccordionTrigger className="hover:no-underline">
+                            <div className="flex items-center gap-3">
+                               <span className="font-semibold">{zone.label}</span>
+                               <span className="text-sm text-muted-foreground font-normal truncate">{zone.description}</span>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                           <div className="space-y-3 pt-2 pl-2">
+                                {zone.equipment.map(equip => {
+                                    const status = getEquipmentStatus(equip);
+                                    return (
+                                        <div key={equip} className="flex items-center justify-between">
+                                            <div className="flex items-center gap-2">
+                                                {statusIcons[status]}
+                                                <span className="font-medium">{equip}</span>
+                                            </div>
+                                            <Badge variant="outline" className="text-xs">
+                                                {status}
+                                            </Badge>
+                                        </div>
+                                    )
+                                })}
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
                 ))}
-            </div>
+            </Accordion>
         </div>
     );
 }
