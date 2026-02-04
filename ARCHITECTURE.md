@@ -70,9 +70,23 @@ L'organisation du projet est la suivante :
 │   │   └── ...
 │   │
 │   └── master-data/                  # Données brutes de la centrale (JSON)
-│       ├── B0.json
-│       ├── procedures.json
-│       └── ...
+│       ├── manifest.json
+│       ├── zones/
+│       │   ├── A0.json
+│       │   ├── B0.json
+│       │   └── ...
+│       ├── equipment/
+│       │   ├── TG.json
+│       │   └── ...
+│       ├── alarms/
+│       │   ├── critical.json
+│       │   └── process.json
+│       ├── procedures/
+│       │   ├── startup.json
+│       │   └── ...
+│       └── divers/
+│           ├── Groupes.json
+│           └── ...
 │
 ├── package.json
 └── ...
@@ -108,13 +122,13 @@ L'organisation du projet est la suivante :
 *   **Fonctionnalités:**
     *   Présente les zones (`A0`, `B0`, `B1`, etc.) sous forme d'accordéons.
     *   Au clic, affiche la liste des systèmes et sous-systèmes contenus dans chaque zone.
-    *   Charge les données depuis les fichiers JSON dans `src/master-data/`.
+    *   Charge les données depuis les fichiers JSON dans `src/master-data/zones/`.
 
 ### e. Procédures Opérationnelles (src/app/procedures/page.tsx)
 
 *   **Rôle:** Fournir un accès centralisé et interactif aux procédures standard et d'urgence.
 *   **Fonctionnalités:**
-    *   Affiche une liste de procédures (ex: "Démarrage Chaudière") extraites de `procedures.json`.
+    *   Affiche une liste de procédures (ex: "Démarrage Chaudière") extraites des fichiers dans `src/master-data/procedures/`.
     *   Chaque procédure peut être dépliée pour révéler ses étapes.
     *   Les étapes sont structurées (groupes, vérifications) et affichent des blocs d'alerte contextuels pour les dangers associés.
 
@@ -123,7 +137,7 @@ L'organisation du projet est la suivante :
 *   **Rôle:** Visualiser les schémas des circuits de la centrale et lister les équipements (organes) qui y sont rattachés.
 *   **Fonctionnalités:**
     *   Organise les schémas par grands groupes fonctionnels (ex: "TURBINE GAZ 1").
-    *   Pour chaque circuit, affiche côte à côte le schéma graphique (image du dossier `public`) et la liste des organes du circuit, chargée depuis `master-data`.
+    *   Pour chaque circuit, affiche côte à côte le schéma graphique (image du dossier `public`) et la liste des organes du circuit, chargée depuis les dossiers `master-data`.
 
 ### g. Intelligence Artificielle avec Genkit (src/ai/flows/)
 

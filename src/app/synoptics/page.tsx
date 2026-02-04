@@ -10,11 +10,11 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ListTree, GalleryHorizontal } from 'lucide-react';
-import groupesData from '@/master-data/Groupes.json';
-import b0Data from '@/master-data/B0.json';
-import b1Data from '@/master-data/B1.json';
-import b2Data from '@/master-data/B2.json';
-import b3Data from '@/master-data/B3.json';
+import groupesData from '@/master-data/divers/Groupes.json';
+import b0Data from '@/master-data/zones/B0.json';
+import b1Data from '@/master-data/zones/B1.json';
+import b2Data from '@/master-data/zones/B2.json';
+import b3Data from '@/master-data/zones/B3.json';
 
 type Organ = {
   external_id: string;

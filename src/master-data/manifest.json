@@ -1,0 +1,27 @@
+{
+  "description": "Manifest for the master data files of SousseB Insights application.",
+  "version": "1.0.0",
+  "files": [
+    "zones/A0.json",
+    "zones/B0.json",
+    "zones/B1.json",
+    "zones/B2.json",
+    "zones/B3.json",
+    "zones/TG1.json",
+    "zones/TG2.json",
+    "equipment/TG.json",
+    "equipment/TV.json",
+    "equipment/alternators.json",
+    "equipment/auxiliaries-TG.json",
+    "equipment/auxiliaries-TV.json",
+    "equipment/auxiliaries-commun.json",
+    "alarms/critical.json",
+    "alarms/process.json",
+    "procedures/startup.json",
+    "procedures/shutdown.json",
+    "procedures/emergency.json",
+    "divers/Groupes.json",
+    "divers/plant-zones.json",
+    "divers/recent-activities.json"
+  ]
+}

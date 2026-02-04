@@ -10,21 +10,22 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Folder } from 'lucide-react';
 import { plantZones } from '@/lib/data';
 
-import b0Data from '@/master-data/B0.json';
-import b1Data from '@/master-data/B1.json';
-import b2Data from '@/master-data/B2.json';
-import b3Data from '@/master-data/B3.json';
-import tgData from '@/master-data/TG.json';
+import a0Data from '@/master-data/zones/A0.json';
+import b0Data from '@/master-data/zones/B0.json';
+import b1Data from '@/master-data/zones/B1.json';
+import b2Data from '@/master-data/zones/B2.json';
+import b3Data from '@/master-data/zones/B3.json';
+import tg1Data from '@/master-data/zones/TG1.json';
+import tg2Data from '@/master-data/zones/TG2.json';
 
 const zoneData: Record<string, any[]> = {
-  A0: [],
+  A0: a0Data,
   B0: b0Data,
   B1: b1Data,
   B2: b2Data,
   B3: b3Data,
-  // On affiche uniquement les systèmes de premier niveau pour plus de clarté
-  TG1: tgData.filter(item => item.parentId === 'TG1'),
-  TG2: tgData.filter(item => item.parentId === 'TG2'),
+  TG1: tg1Data.filter(item => item.parentId === 'TG1'),
+  TG2: tg2Data.filter(item => item.parentId === 'TG2'),
 };
 
 const EquipmentList = ({ items, zoneId }: { items: any[]; zoneId: string }) => {
@@ -43,7 +44,7 @@ const EquipmentList = ({ items, zoneId }: { items: any[]; zoneId: string }) => {
             <p className="font-medium">{isTgZone ? item.name : item.label_fr}</p>
             <p className="text-xs text-muted-foreground font-code">{isTgZone ? item.externalId : item.external_id}</p>
           </div>
-          <Badge variant="outline" className="font-mono text-xs uppercase">{isTgZone ? item.type.replace('_', ' ') : item.type}</Badge>
+          <Badge variant="outline" className="font-mono text-xs uppercase">{isTgZone && item.type ? item.type.replace('_', ' ') : item.type}</Badge>
         </div>
       ))}
     </div>

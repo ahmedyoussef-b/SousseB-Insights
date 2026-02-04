@@ -1,5 +1,5 @@
-import plantZonesData from '@/master-data/plant-zones.json';
-import recentActivitiesData from '@/master-data/recent-activities.json';
+import plantZonesData from '@/master-data/divers/plant-zones.json';
+import recentActivitiesData from '@/master-data/divers/recent-activities.json';
 
 export type Activity = {
   id: string;

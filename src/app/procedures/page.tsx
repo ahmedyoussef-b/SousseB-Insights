@@ -8,7 +8,15 @@ import {
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FileText, CheckSquare, Info, ChevronRight, AlertTriangle, ShieldAlert } from 'lucide-react';
-import proceduresData from '@/master-data/procedures.json';
+import startupProcedures from '@/master-data/procedures/startup.json';
+import shutdownProcedures from '@/master-data/procedures/shutdown.json';
+import emergencyProcedures from '@/master-data/procedures/emergency.json';
+
+const proceduresData = [
+  ...startupProcedures,
+  ...shutdownProcedures,
+  ...emergencyProcedures,
+];
 
 type Step = {
   id: string;
