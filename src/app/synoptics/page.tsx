@@ -59,7 +59,7 @@ export default function SynopticsPage() {
                 <Accordion type="single" collapsible className="w-full space-y-2">
                   {group.children.map((synoptic) => {
                     const organs = getOrgansForSynoptic(synoptic.id);
-                    const imagePath = `/synoptics/${synoptic.id}.png`;
+                    const imagePath = `/${synoptic.id}.png`;
 
                     return (
                       <AccordionItem value={synoptic.id} key={synoptic.id} className="border rounded-lg">
@@ -74,8 +74,8 @@ export default function SynopticsPage() {
                                 <Image
                                   src={imagePath}
                                   alt={`Schéma pour ${synoptic.id}`}
-                                  layout="fill"
-                                  objectFit="contain"
+                                  fill
+                                  className="object-contain"
                                   data-ai-hint="synoptic diagram"
                                 />
                               </div>

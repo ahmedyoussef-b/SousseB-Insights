@@ -24,9 +24,8 @@ export function HmiView() {
         <Image
             src="/synoptic.png"
             alt="Vue synoptique de la centrale"
-            layout="fill"
-            objectFit="cover"
-            className="absolute inset-0 z-0"
+            fill
+            className="absolute inset-0 z-0 object-cover"
         />
       </CardContent>
     </Card>
