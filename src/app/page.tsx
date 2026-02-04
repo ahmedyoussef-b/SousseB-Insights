@@ -2,6 +2,7 @@ import { SystemStatusCard, RecentActivityCard } from '@/components/dashboard/car
 import { CommandBar } from '@/components/dashboard/command-bar';
 import { Card, CardContent } from '@/components/ui/card';
 import { HmiView } from '@/components/dashboard/hmi-view';
+import { ActionsCard } from '@/components/dashboard/actions-card';
 
 export default function Home() {
 
@@ -22,6 +23,10 @@ export default function Home() {
             <HmiView />
           </div>
           <div className="col-span-12 lg:col-span-4 space-y-4">
+            <div>
+              <h3 className="text-lg font-semibold font-headline mb-2">Actions Rapides</h3>
+              <ActionsCard />
+            </div>
              <Card>
                 <CardContent className="p-4">
                     <SystemStatusCard />
