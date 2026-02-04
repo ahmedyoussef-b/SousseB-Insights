@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Badge } from '@/components/ui/badge';
@@ -10,6 +11,7 @@ import systemsB1 from '@/master-data/B1.json';
 import systemsB2 from '@/master-data/B2.json';
 import { plantZones } from '@/lib/data';
 import { cn } from '@/lib/utils';
+import { Button } from '../ui/button';
 
 type SystemData = {
   id: string;
@@ -53,8 +55,8 @@ function SystemDetailDrawer({ open, onOpenChange, system }: { open: boolean; onO
                   <div className="flex items-center justify-between mt-1">
                     <Badge variant="outline" className="font-code text-xs">{sys.external_id}</Badge>
                     <div className="flex gap-2">
-                      <Book className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer" title="Voir procédures" />
-                      <HardDrive className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer" title="Voir données" />
+                      <Button variant="ghost" size="icon" className="h-6 w-6"><Book className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer" title="Voir procédures" /></Button>
+                      <Button variant="ghost" size="icon" className="h-6 w-6"><HardDrive className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer" title="Voir données" /></Button>
                     </div>
                   </div>
                 </Card>
@@ -84,7 +86,7 @@ export function HmiView() {
   );
 
   return (
-    <Card className="h-full w-full">
+    <Card className="h-full w-full overflow-hidden">
       <CardHeader>
         <div className="flex justify-between items-start">
             <div>
@@ -97,8 +99,15 @@ export function HmiView() {
             </Badge>
         </div>
       </CardHeader>
-      <CardContent className="flex justify-center items-center h-[calc(100%-4rem)] p-2 md:p-6">
-        <svg viewBox="0 0 800 500" className="w-full h-full">
+      <CardContent className="relative flex justify-center items-center h-[calc(100%-4rem)] p-2 md:p-6">
+        <Image
+            src="/synoptic.png"
+            alt="Vue synoptique de la centrale"
+            layout="fill"
+            objectFit="cover"
+            className="absolute inset-0 z-0"
+        />
+        <svg viewBox="0 0 800 500" className="relative z-10 w-full h-full">
           {/* Styles */}
           <defs>
             <style>{`
@@ -117,11 +126,11 @@ export function HmiView() {
           </defs>
 
           {/* Background Elements */}
-          <rect width="800" height="500" fill="hsl(var(--background))" />
+          <rect width="800" height="500" fill="transparent" />
           
           {/* TG1 Section (Left) */}
           <g transform="translate(50, 250)" className="clickable" onClick={() => handleSystemClick(tg1Data)}>
-            <rect x="-40" y="-100" width="180" height="200" rx="8" ry="8" fill="hsl(var(--card))" stroke="hsl(var(--muted-foreground))" strokeWidth="1" />
+            <rect x="-40" y="-100" width="180" height="200" rx="8" ry="8" fill="hsl(var(--card))" stroke="hsl(var(--muted-foreground))" strokeWidth="1" fill-opacity="0.8"/>
             <path className="component" d="M 0,0 L 50,0 L 60, -20 L 80, -20 L 90,0 L 100,0 M 60,-20 L 60,-40 L 80,-40 L 80,-20 M 25, 0 l -15, 30 l 30,0 Z" />
             <text x="50" y="50" className="component-text font-bold text-lg">TG1</text>
              <path d="M-20, -50 h-10 v100 h10" className="pipe pipe-gas" />
@@ -135,7 +144,7 @@ export function HmiView() {
           
           {/* TG2 Section (Right) */}
           <g transform="translate(650, 250)" className="clickable" onClick={() => handleSystemClick(tg2Data)}>
-            <rect x="-40" y="-100" width="180" height="200" rx="8" ry="8" fill="hsl(var(--card))" stroke="hsl(var(--muted-foreground))" strokeWidth="1" />
+            <rect x="-40" y="-100" width="180" height="200" rx="8" ry="8" fill="hsl(var(--card))" stroke="hsl(var(--muted-foreground))" strokeWidth="1" fill-opacity="0.8" />
             <path className="component" d="M 0,0 L 50,0 L 60, -20 L 80, -20 L 90,0 L 100,0 M 60,-20 L 60,-40 L 80,-40 L 80,-20 M 25, 0 l -15, 30 l 30,0 Z" transform="translate(100,0) scale(-1,1)"/>
              <text x="50" y="50" className="component-text font-bold text-lg">TG2</text>
             <path d="M120, -50 h10 v100 h-10" className="pipe pipe-gas" />

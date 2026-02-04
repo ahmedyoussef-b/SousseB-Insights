@@ -106,7 +106,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <span className="sr-only">Notifications</span>
             </Button>
             <Avatar className="h-8 w-8">
-                <AvatarImage src="https://i.pravatar.cc/32?u=operator" />
+                <AvatarImage src="/operator-avatar.png" />
                 <AvatarFallback>OP</AvatarFallback>
             </Avatar>
         </header>
