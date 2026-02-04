@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -12,9 +10,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { CheckCircle2, XCircle, Wrench, Camera, TriangleAlert, Shield, Server, Zap } from "lucide-react";
+import { CheckCircle2, XCircle, Wrench, Shield } from "lucide-react";
 import { recentActivities, type Activity, plantZones } from "@/lib/data";
-import { PhotoAnalysisDialog } from "./photo-analysis-dialog";
+import { Button } from "@/components/ui/button";
 
 const statusIcons: Record<string, React.ReactNode> = {
   "Opérationnel": <CheckCircle2 className="text-green-500" />,
@@ -35,7 +33,7 @@ export function SystemStatusCard() {
         "TG1": "Opérationnel",
         "Compresseur CR1": "Opérationnel",
         "Système de combustion": "Opérationnel",
-        "TG2": "Opérationnel",
+        "TG2": "Hors Ligne",
         "Compresseur CR2": "Hors Ligne",
         "TV": "En Maintenance",
         "Générateur de vapeur": "En Maintenance",
@@ -54,13 +52,13 @@ export function SystemStatusCard() {
                     <h3 className="text-lg font-semibold font-headline">État du système par Zone</h3>
                     <p className="text-sm text-muted-foreground">Statut en temps réel des équipements critiques.</p>
                 </div>
-                <Badge variant="outline" className="text-green-600 border-green-600">
+                <Badge variant="outline" className="text-orange-600 border-orange-600">
                     <Shield className="mr-2 h-4 w-4" />
-                    Nominal
+                    Alerte
                 </Badge>
             </div>
             <Separator className="my-3" />
-            <Accordion type="multiple" className="w-full" defaultValue={['B1']}>
+            <Accordion type="multiple" className="w-full" defaultValue={['B1', 'B2']}>
                 {plantZones
                     .filter(zone => zone.equipment.length > 0)
                     .map(zone => (
@@ -81,7 +79,7 @@ export function SystemStatusCard() {
                                                 {statusIcons[status]}
                                                 <span className="font-medium">{equip}</span>
                                             </div>
-                                            <Badge variant="outline" className="text-xs">
+                                            <Badge variant={status === 'Hors Ligne' ? 'destructive' : status === 'En Maintenance' ? 'default' : 'outline'} className={`text-xs ${status === 'En Maintenance' ? 'bg-yellow-500 text-black' : ''}`}>
                                                 {status}
                                             </Badge>
                                         </div>
@@ -115,41 +113,9 @@ export function RecentActivityCard() {
                     </div>
                 ))}
             </div>
+             <Button variant="link" className="p-0 h-auto mt-2 text-sm">
+                <Link href="/journal">Voir tout le journal</Link>
+            </Button>
         </div>
-    );
-}
-
-export function QuickActionsCard() {
-    const [isPhotoAnalysisOpen, setPhotoAnalysisOpen] = useState(false);
-
-    return (
-        <>
-            <div>
-                <h3 className="text-lg font-semibold font-headline">Actions Rapides</h3>
-                <p className="text-sm text-muted-foreground">Raccourcis pour les opérations courantes.</p>
-                <Separator className="my-3" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <Button variant="outline" onClick={() => setPhotoAnalysisOpen(true)}>
-                        <Camera className="mr-2 h-4 w-4" />
-                        Analyser une Photo
-                    </Button>
-                    <Button asChild variant="outline">
-                      <Link href="/emergency">
-                        <TriangleAlert className="mr-2 h-4 w-4" />
-                        Signaler un Trip
-                      </Link>
-                    </Button>
-                    <Button variant="outline">
-                        <Server className="mr-2 h-4 w-4" />
-                        Explorer les Actifs
-                    </Button>
-                    <Button variant="outline">
-                        <Zap className="mr-2 h-4 w-4" />
-                        Lancer une Procédure
-                    </Button>
-                </div>
-            </div>
-            <PhotoAnalysisDialog open={isPhotoAnalysisOpen} onOpenChange={setPhotoAnalysisOpen} />
-        </>
     );
 }
