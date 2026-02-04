@@ -1,5 +1,6 @@
 
 import Image from 'next/image';
+import { headers } from 'next/headers';
 import {
   Accordion,
   AccordionContent,
@@ -34,6 +35,7 @@ const getOrgansForSynoptic = (synopticId: string): Organ[] => {
 };
 
 export default function SynopticsPage() {
+  headers();
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <header className="flex items-center justify-between space-y-2 mb-4">
