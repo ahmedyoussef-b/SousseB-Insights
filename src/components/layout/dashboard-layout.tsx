@@ -26,7 +26,8 @@ import {
   Power,
   TriangleAlert,
   LogOut,
-  Bell
+  Bell,
+  GalleryHorizontal
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 
@@ -45,6 +46,7 @@ function Logo() {
 
 const menuItems = [
   { href: "/", label: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/synoptics", label: "Synoptiques", icon: GalleryHorizontal },
   { href: "/procedures", label: "Procédures", icon: BookText },
   { href: "/alarms", label: "Alarmes", icon: Siren },
   { href: "/equipment", label: "Équipements", icon: Wrench },
