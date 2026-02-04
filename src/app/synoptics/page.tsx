@@ -70,12 +70,14 @@ export default function SynopticsPage() {
                           <div className="grid md:grid-cols-2 gap-6">
                             <div>
                               <h4 className="font-semibold mb-2">Schéma du circuit</h4>
-                              <div className="relative aspect-video w-full bg-muted rounded-md overflow-hidden border">
+                              <div className="bg-muted rounded-md overflow-hidden border">
                                 <Image
+                                  key={imagePath}
                                   src={imagePath}
                                   alt={`Schéma pour ${synoptic.id}`}
-                                  fill
-                                  className="object-contain"
+                                  width={800}
+                                  height={450}
+                                  className="object-contain w-full h-auto"
                                   data-ai-hint="synoptic diagram"
                                 />
                               </div>
