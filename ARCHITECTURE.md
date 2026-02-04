@@ -4,7 +4,7 @@ Ce document décrit l'architecture technique, la structure des fichiers et les f
 
 ## 1. Vue d'ensemble
 
-L'application est une interface web moderne conçue pour les opérateurs de la centrale électrique de Sousse B. Elle offre un tableau de bord pour la surveillance en temps réel, des actions rapides, et un mode d'urgence avancé qui utilise l'intelligence artificielle pour aider à diagnostiquer et à résoudre les problèmes critiques.
+L'application est une interface web moderne conçue pour les opérateurs de la centrale électrique de Sousse B. Elle offre un tableau de bord pour la surveillance en temps réel, des actions rapides, des vues techniques détaillées (synoptiques, procédures, équipements) et un mode d'urgence avancé qui utilise l'intelligence artificielle pour aider à diagnostiquer et à résoudre les problèmes critiques.
 
 ## 2. Pile Technologique (Tech Stack)
 
@@ -22,48 +22,60 @@ L'organisation du projet est la suivante :
 
 ```
 .
+├── public/                           # Fichiers statiques (images des synoptiques, etc.)
+│   ├── synoptic.png
+│   └── ...
+│
 ├── src/
 │   ├── app/
 │   │   ├── (pages)/                  # Contient les routes de l'application
 │   │   │   ├── page.tsx              # Page principale (Tableau de bord)
 │   │   │   ├── emergency/
-│   │   │   │   ├── page.tsx          # Page du mode Urgence
-│   │   │   │   └── emergency-client-page.tsx # Logique client pour le mode urgence
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── emergency-client-page.tsx
+│   │   │   ├── equipment/
+│   │   │   │   └── page.tsx          # Page du référentiel équipements
+│   │   │   ├── procedures/
+│   │   │   │   └── page.tsx          # Page des procédures
+│   │   │   └── synoptics/
+│   │   │       └── page.tsx          # Page des vues synoptiques
 │   │   │
 │   │   ├── layout.tsx                # Layout racine de l'application
-│   │   └── globals.css               # Styles globaux et variables de thème Tailwind/ShadCN
+│   │   └── globals.css               # Styles globaux et thème
 │   │
 │   ├── components/
-│   │   ├── ui/                       # Composants de base de ShadCN (Button, Card, etc.)
+│   │   ├── ui/                       # Composants de base de ShadCN
 │   │   ├── assistant/
-│   │   │   └── response.tsx          # Affiche les réponses formatées de l'IA
+│   │   │   └── response.tsx
 │   │   ├── dashboard/
-│   │   │   ├── cards.tsx             # Cartes du tableau de bord (État du système, Activité)
-│   │   │   ├── command-bar.tsx       # Barre de commande pour interroger l'IA
-│   │   │   └── photo-analysis-dialog.tsx # Pop-up pour l'analyse de photo
+│   │   │   ├── actions-card.tsx      # Carte d'action rapide (analyse photo)
+│   │   │   ├── cards.tsx             # Cartes (État du système, Activité)
+│   │   │   ├── command-bar.tsx
+│   │   │   ├── hmi-view.tsx          # Vue synoptique principale
+│   │   │   └── photo-analysis-dialog.tsx
 │   │   └── layout/
 │   │       └── dashboard-layout.tsx  # Structure de la page avec barre latérale
 │   │
-│   ├── ai/
-│   │   ├── flows/                    # Contient les logiques d'IA (Genkit Flows)
-│   │   │   ├── contextual-photo-analysis.ts
-│   │   │   ├── emergency-trip-voice-response.ts
-│   │   │   └── hmi-screen-alarm-explanation.ts
-│   │   ├── genkit.ts                 # Configuration et initialisation de Genkit
-│   │   └── dev.ts                    # Fichier pour le développement local des flows
+│   ├── ai/                           # Logique d'Intelligence Artificielle
+│   │   ├── flows/
+│   │   │   ├── ...
+│   │   ├── genkit.ts
+│   │   └── dev.ts
 │   │
 │   ├── lib/
-│   │   ├── data.ts                   # Données statiques (ex: activités récentes)
-│   │   ├── placeholder-images.ts     # Gestion des images de substitution
-│   │   └── utils.ts                  # Fonctions utilitaires (ex: `cn` pour les classes CSS)
+│   │   ├── data.ts                   # Chargement des données statiques
+│   │   └── ...
 │   │
-│   └── hooks/
-│       ├── use-mobile.tsx            # Hook pour détecter si l'appareil est mobile
-│       └── use-toast.ts              # Hook pour afficher des notifications (toasts)
+│   ├── hooks/
+│   │   └── ...
+│   │
+│   └── master-data/                  # Données brutes de la centrale (JSON)
+│       ├── B0.json
+│       ├── procedures.json
+│       └── ...
 │
-├── package.json                      # Dépendances et scripts du projet
-├── tailwind.config.ts                # Configuration de Tailwind CSS
-└── next.config.ts                    # Configuration de Next.js
+├── package.json
+└── ...
 ```
 
 ## 4. Fonctionnalités Clés
@@ -72,9 +84,10 @@ L'organisation du projet est la suivante :
 
 *   **Rôle:** Fournir une vue d'ensemble centralisée de l'état de la centrale.
 *   **Fonctionnalités:**
+    *   **Vue Synoptique Principale:** Affiche une image d'ensemble de la centrale (`synoptic.png`).
     *   **État du système:** Affiche le statut (Opérationnel, Maintenance, Hors Ligne) des équipements critiques.
-    *   **Activité Récente:** Liste les derniers événements (alarmes, maintenances).
-    *   **Actions Rapides:** Raccourcis pour des actions courantes comme "Analyser une Photo" ou "Signaler un Trip".
+    *   **Activité Récente:** Liste les derniers événements (alarmes, maintenances) avec des indicateurs de criticité visuels.
+    *   **Actions Rapides:** Une carte interactive (`ActionsCard`) permet de lancer rapidement une analyse de photo via l'IA.
     *   **Barre de Commande:** Une interface de type chat pour poser des questions en langage naturel à l'IA.
 
 ### b. Mode Urgence (src/app/emergency/)
@@ -87,9 +100,32 @@ L'organisation du projet est la suivante :
 ### c. Analyse Contextuelle de Photo (src/components/dashboard/photo-analysis-dialog.tsx)
 
 *   **Rôle:** Permettre une investigation assistée par IA sur n'importe quel équipement.
-*   **Fonctionnalités:** L'opérateur télécharge une photo d'un équipement et pose une question. Le flow `contextual-photo-analysis.ts` identifie l'équipement sur la photo et répond à la question en se basant sur ses connaissances.
+*   **Fonctionnalités:** Déclenchée depuis le tableau de bord, cette pop-up permet à l'opérateur de télécharger une photo et de poser une question. Le flow `contextual-photo-analysis.ts` identifie l'équipement et répond à la question.
 
-### d. Intelligence Artificielle avec Genkit (src/ai/flows/)
+### d. Référentiel Équipements (src/app/equipment/page.tsx)
+
+*   **Rôle:** Permettre de naviguer dans la hiérarchie des zones et des systèmes de la centrale.
+*   **Fonctionnalités:**
+    *   Présente les zones (`A0`, `B0`, `B1`, etc.) sous forme d'accordéons.
+    *   Au clic, affiche la liste des systèmes et sous-systèmes contenus dans chaque zone.
+    *   Charge les données depuis les fichiers JSON dans `src/master-data/`.
+
+### e. Procédures Opérationnelles (src/app/procedures/page.tsx)
+
+*   **Rôle:** Fournir un accès centralisé et interactif aux procédures standard et d'urgence.
+*   **Fonctionnalités:**
+    *   Affiche une liste de procédures (ex: "Démarrage Chaudière") extraites de `procedures.json`.
+    *   Chaque procédure peut être dépliée pour révéler ses étapes.
+    *   Les étapes sont structurées (groupes, vérifications) et affichent des blocs d'alerte contextuels pour les dangers associés.
+
+### f. Vues Synoptiques (src/app/synoptics/page.tsx)
+
+*   **Rôle:** Visualiser les schémas des circuits de la centrale et lister les équipements (organes) qui y sont rattachés.
+*   **Fonctionnalités:**
+    *   Organise les schémas par grands groupes fonctionnels (ex: "TURBINE GAZ 1").
+    *   Pour chaque circuit, affiche côte à côte le schéma graphique (image du dossier `public`) et la liste des organes du circuit, chargée depuis `master-data`.
+
+### g. Intelligence Artificielle avec Genkit (src/ai/flows/)
 
 Le cœur intelligent de l'application repose sur trois "flows" Genkit principaux :
 
