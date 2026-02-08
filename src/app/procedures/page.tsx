@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { ClipboardCheck, ArrowRight, Wrench, Shield, Play, Factory, ChevronRight } from "lucide-react";
 
-import { getProcedures } from '@/lib/procedures-service';
+import { getProcedures } from '../../lib/procedures-service';
 import type { Procedure } from '@/types/db';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

@@ -1,8 +1,9 @@
 
+
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ClipboardCheck } from 'lucide-react';
-import { getProcedureById, getProcedures } from '@/lib/procedures-service';
+import { getProcedureById, getProcedures } from '../../../lib/procedures-service';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ProcedureExecutionView } from '@/components/procedure-execution-view';
