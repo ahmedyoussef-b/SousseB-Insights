@@ -1,0 +1,1153 @@
+
+[
+    {
+      "id": "boiler-startup",
+      "name": "Démarrage Chaudière & Turbine Vapeur",
+      "description": "Procédure complète de démarrage de l'installation, du poste d'eau au couplage de la turbine à vapeur.",
+      "version": "1.2.0",
+      "category": "Démarrage et Opérations",
+      "steps": [
+        {
+          "id": "phase1",
+          "title": "Phase 1 : Poste d'eau en service (Préparatifs Mécaniques)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase1a",
+              "title": "a - Mise en service de l'extraction (Système CEX)",
+              "type": "check",
+              "details": "Détails procédure :\nDémarrage de la pompe d'extraction sélectionnée (101PO ou 201PO). Le circuit doit être préalablement rempli en eau déminéralisée via le système SER. La vanne de recyclage FCV 001 assure un débit minimum de 150 m3/h pour protéger la pompe.\nParamètres critiques:\n- Niveau condenseur de travail : 610 mm\n- Seuil de déclenchement (protection pompe) : < 240 mm"
+            },
+            {
+              "id": "phase1b",
+              "title": "b - Préparation de la bâche alimentaire (Système ADG)",
+              "type": "check",
+              "details": "Détails procédure :\nMise en service des contrôles de niveau et de pression. Le dégazage thermique est préparé pour l'admission ultérieure de vapeur.\nParamètres critiques:\n- Niveau de travail bâche : 2530 mm\n- Alarme niveau très haut : 2850 mm (provoque le déclenchement des pompes CEX)."
+            },
+            {
+              "id": "phase1c",
+              "title": "c - Lubrification et Virage de la TV",
+              "type": "check",
+              "details": "Détails procédure :\nActivation du graissage turbine (pompe à huile). Mise en service du dispositif de soulèvement et de virage pour faire tourner l'arbre et éviter sa flexion thermique.\nParamètres critiques:\n- Vitesse de virage : 120 tr/mn\n- Vibrations d'arbre HP (Alarme) : 75 µm (Déclenchement à 100 µm)."
+            }
+          ]
+        },
+        {
+          "id": "phase2",
+          "title": "Phase 2 : Circuits chaudière en service (Mise en eau et Gaz)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase2a",
+              "title": "a - Remplissage et circulation (Systèmes FSR/FLB)",
+              "type": "check",
+              "details": "Détails procédure :\nRemplissage des réchauffeurs et économiseurs HP/BP avec le circuit SER. Ouverture des évents (HV701, HV702) jusqu'à sortie d'eau. Démarrage d'une pompe de circulation HP (FSR) et une BP (FLB).\nParamètres critiques:\n- Niveau de démarrage Ballon HP : -475 mm\n- Niveau de démarrage Ballon BP : -580 mm\n- Pression différentielle (ΔP) pompes de circulation : Doit être correcte pour l'armement."
+            },
+            {
+              "id": "phase2b",
+              "title": "b - Introduction des gaz d'échappement (Système TTA)",
+              "type": "check",
+              "details": "Détails procédure :\nLa TG associée doit être en service (70 à 80 MW de préférence). Ouverture progressive du registre (diverter) vers la chaudière.\nParamètres critiques:\n- 10 conditions FSE réunies (incluant marche APH, APB, CEX, FSR, FLB et niveaux ballons).\n- Température gaz entrée chaudière : environ 543 °C."
+            }
+          ]
+        },
+        {
+          "id": "phase3",
+          "title": "Phase 3 : Conditionnement chaudière (Montée en pression)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase3a",
+              "title": "a - Montée en pression vapeur",
+              "type": "check",
+              "details": "Détails procédure :\nLa vapeur est produite et dirigée vers les circuits de contournement (Bypass) HP et BP tant que la turbine n'est pas prête.\nParamètres critiques:\n- Pression vapeur HP cible : 40 bar abs\n- Pression vapeur BP cible : 7 bar abs."
+            },
+            {
+              "id": "phase3b",
+              "title": "b - Étanchéités et Mise à vide du condenseur",
+              "type": "check",
+              "details": "Détails procédure :\nUne fois la pression HP suffisante (~40 bar), alimentation des labyrinthes TV en vapeur. Activation de l'éjecteur de démarrage (CVI) pour établir le vide.\nParamètres critiques:\n- Pression vapeur motrice éjecteurs : 8,7 bar abs\n- Vide pour arrêt éjecteur de démarrage : 150 mbar abs\n- Vide correct pour contournement : < 300 mbar."
+            }
+          ]
+        },
+        {
+          "id": "phase4",
+          "title": "Phase 4 : Réchauffage / Conditionnement TV",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase4a",
+              "title": "a - Armement des sécurités et contournement",
+              "type": "check",
+              "details": "Détails procédure :\nArmement des sécurités TV (Sécurités ON). La vapeur circule en bypass pour réchauffer les tuyauteries.\nParamètres critiques:\n- Température vapeur surchauffée : > 300 °C\n- Pression d'eau de désurchauffe contournement : > 7 bar."
+            }
+          ]
+        },
+        {
+          "id": "phase5",
+          "title": "Phase 5 : Mise en vitesse (Montée à 3000 tr/mn)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase5a",
+              "title": "a - Accélération automatique",
+              "type": "check",
+              "details": "Détails procédure :\nLe système de régulation prend le contrôle de l'accélération. Passage par un palier de stabilisation thermique (vitesse N1).\nParamètres critiques:\n- Vitesse nominale : 3000 tr/mn\n- Excitation alternateur : Activée à la vitesse nominale."
+            }
+          ]
+        },
+        {
+          "id": "phase6",
+          "title": "Phase 6 : TV couplée à charge minimale",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase6a",
+              "title": "a - Synchronisation et prise de charge initiale",
+              "type": "check",
+              "details": "Détails procédure :\nCouplage automatique de l'alternateur au réseau. Prise immédiate d'une charge de 5% pour éviter le retour de puissance, puis maintien à 10%.\nParamètres critiques:\n- Charge initiale : 5% (~6 MW)\n- Palier de stabilisation : 10%."
+            }
+          ]
+        },
+        {
+          "id": "phase7",
+          "title": "Phase 7 : TV en charge (Couplage HP/BP et Pleine puissance)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "phase7a",
+              "title": "a - Couplage des circuits HP et BP (VVP)",
+              "type": "check",
+              "details": "Détails procédure :\nOuverture des vannes d'isolement vapeur (UV001/UV002) pour admettre la vapeur HP puis BP dans la turbine. \nParamètres critiques HP:\n- Température vapeur HP : > 450 °C\n- Pression différentielle ΔP HP : < 2 bars\nParamètres critiques BP:\n- Température vapeur BP : > 175 °C\n- Pression différentielle ΔP BP : < 0,5 bar."
+            },
+            {
+              "id": "phase7b",
+              "title": "b - Passage en pression glissante",
+              "type": "check",
+              "details": "Détails procédure :\nLes vannes d'admission HP s'ouvrent à 100%. La puissance est désormais régulée par la quantité de vapeur produite par les chaudières.\nParamètres critiques:\n- Ouverture admission BP : Activée quand charge TV > 25%\n- Pression HP minimum en glissant : 35 bar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kca-startup",
+      "name": "Démarrage Automatique (KCA)",
+      "description": "Procédure de démarrage automatique du cycle combiné via l'automate KCA, contrôlant les communs, les deux chaudières et la turbine à vapeur à travers 7 phases.",
+      "version": "1.0.0",
+      "category": "Démarrage et Opérations",
+      "steps": [
+        {
+          "id": "kca-s1",
+          "title": "Phase 1 : Poste d'eau en service",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s1a",
+              "title": "a - Mise en service des systèmes d'eau",
+              "type": "check",
+              "details": "Détails procédure :\n- Extraction : Démarrage de la pompe d'extraction (CEX) sélectionnée, ouverture des vannes de refoulement et contrôle automatique du niveau du condenseur.\n- Bâche alimentaire (ADG) : Activation des contrôles de niveau et de pression. La vanne de réchauffage de masse est asservie à deux seuils de température.\n- Pompes alimentaires BP/HP : Démarrage automatique des pompes sélectionnées (APB/APH).\n- Lubrification et Virage : Activation du graissage turbine et mise en rotation de l'arbre par le vireur pour éviter la flexion thermique.\nParamètres critiques:\n- Vitesse de virage : 120 tr/mn\n- Niveau de travail bâche alimentaire : 2530 mm\n- Niveau de travail condenseur : 610 mm"
+            }
+          ]
+        },
+        {
+          "id": "kca-s2",
+          "title": "Phase 2 : Circuits chaudière en service",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s2a",
+              "title": "a - Remplissage, Circulation et Introduction des gaz",
+              "type": "check",
+              "details": "Détails procédure :\n- Circuits BP/HP : Mise en automatique de la régulation de niveau des ballons et démarrage des pompes de circulation (FLB/FSR).\n- Contournement (Bypass) : Armement des vannes de contournement HP et BP pour diriger la vapeur vers le condenseur.\n- Introduction des gaz : Ouverture progressive du registre (diverter) des gaz d'échappement de la Turbine à Gaz (TG) vers la chaudière.\nParamètres critiques:\n- Niveaux de démarrage ballons : -475 mm (HP) et -580 mm (BP)\n- État TG : 70 à 80 MW recommandés."
+            }
+          ]
+        },
+        {
+          "id": "kca-s3",
+          "title": "Phase 3 : Conditionnement chaudière / TV déclenchée",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s3a",
+              "title": "a - Montée en pression et Établissement du vide",
+              "type": "check",
+              "details": "Détails procédure :\n- Conditionnement : Montée en pression de la vapeur contrôlée par les vannes de contournement. Les gaz sont admis partiellement pour limiter les contraintes thermiques.\n- Vide au condenseur (CVI) : Dès que les labyrinthes TV sont alimentés en vapeur auxiliaire, l'éjecteur de démarrage s'active automatiquement.\nParamètres critiques:\n- Pressions cibles : 40 bar abs (HP) et 7 bar abs (BP)\n- Arrêt éjecteur de démarrage : 150 mbar abs."
+            }
+          ]
+        },
+        {
+          "id": "kca-s4",
+          "title": "Phase 4 : Réchauffage / Conditionnement TV",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s4a",
+              "title": "a - Armement des sécurités",
+              "type": "check",
+              "details": "Détails procédure :\n- Sécurités TV : Armement des systèmes de protection de la turbine à vapeur. La turbine est alors prête à recevoir de la vapeur pour sa mise en vitesse.\n- Vapeur : La vapeur circule via les bypass pour stabiliser les températures avant admission.\nParamètres critiques:\n- Température vapeur surchauffée : > 300 °C pour disponibilité du contournement."
+            }
+          ]
+        },
+        {
+          "id": "kca-s5",
+          "title": "Phase 5 : TV à vitesse nominale",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s5a",
+              "title": "a - Accélération N1, N2 et Excitation",
+              "type": "check",
+              "details": "Détails procédure :\n- Vitesse N1 : Accélération de la turbine jusqu'au palier de réchauffage (warmup).\n- Vitesse N2 : Accélération finale jusqu'à la vitesse nominale.\n- Excitation : Fermeture du contacteur d'excitation de l'alternateur à vitesse nominale.\nParamètres critiques:\n- Vitesse nominale : 3000 tr/mn."
+            }
+          ]
+        },
+        {
+          "id": "kca-s6",
+          "title": "Phase 6 : TV couplée à charge minimale",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s6a",
+              "title": "a - Synchronisation et Stabilisation",
+              "type": "check",
+              "details": "Détails procédure :\n- Synchronisation : Couplage automatique au réseau électrique.\n- Charge initiale : Prise immédiate d'une charge de 5 % pour éviter le retour de puissance, puis maintien à un palier de 10 % pour stabilisation thermique.\nParamètres critiques:\n- Charge de stabilisation : 10 % (pendant un temps dépendant de l'état thermique)."
+            }
+          ]
+        },
+        {
+          "id": "kca-s7",
+          "title": "Phase 7 : TV en charge",
+          "type": "group",
+          "steps": [
+            {
+              "id": "kca-s7a",
+              "title": "a - Montée en charge, Admission BP et Pression glissante",
+              "type": "check",
+              "details": "Détails procédure :\n- Montée en charge : Prise de charge HP et BP suivant une pente calculée (état froid, tiède ou chaud).\n- Admission BP : Ouverture progressive de la vanne d'admission BP dès que la charge TV dépasse 25 %, entraînant la fermeture du contournement BP.\n- Pression glissante : Les vannes d'admission HP s'ouvrent à 100 %. La puissance varie alors selon la production des chaudières.\nParamètres critiques:\n- Couplage HP (VVP) : Température ≥ 450 °C et ΔP ≤ 2 bars\n- Couplage BP (VVP) : Température ≥ 175 °C et ΔP ≤ 0,5 bar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas-turbine-shutdown",
+      "name": "Arrêt Turbine à Gaz",
+      "description": "Procédure d'arrêt normal, d'urgence et de refroidissement de la turbine à gaz.",
+      "version": "1.0.0",
+      "category": "Arrêt et Maintenance",
+      "steps": [
+        {
+          "id": "gts-s1",
+          "title": "Mode 1 : Arrêt Normal (Programmé)",
+          "type": "group",
+          "details": "Procédure graduelle destinée à minimiser les contraintes thermiques.",
+          "steps": [
+            {
+              "id": "gts-s1a",
+              "title": "Initier l'arrêt",
+              "type": "check",
+              "details": "Détails procédure :\nAppuyer sur le bouton STOP puis EXECUTE pour générer le signal L94X.\nParamètres critiques:\n- "
+            },
+            {
+              "id": "gts-s1b",
+              "title": "Observer la réduction de charge",
+              "type": "instruction",
+              "details": "Si la turbine est couplée, la charge est réduite progressivement (baisse du FSR)."
+            },
+            {
+              "id": "gts-s1c",
+              "title": "Vérifier l'ouverture du disjoncteur",
+              "type": "check",
+              "details": "Le disjoncteur de l'alternateur doit s'ouvrir automatiquement par retour de puissance."
+            },
+            {
+              "id": "gts-s1d",
+              "title": "Surveiller la décélération avec flamme",
+              "type": "check",
+              "details": "La flamme est maintenue jusqu'à environ 40-50% de la vitesse nominale (signal L14HA)."
+            },
+            {
+              "id": "gts-s1e",
+              "title": "Confirmer la coupure du combustible",
+              "type": "check",
+              "details": "À l'atteinte du seuil L14HA, le FSR est forcé à zéro et les vannes d'arrêt combustible se ferment."
+            },
+            {
+              "id": "gts-s1f",
+              "title": "Vérifier le refroidissement des auxiliaires",
+              "type": "check",
+              "details": "Les ventilateurs du compartiment turbine doivent continuer de tourner pour dissiper la chaleur."
+            }
+          ]
+        },
+        {
+          "id": "gts-s2",
+          "title": "Mode 2 : Arrêt d'Urgence (Déclenchement)",
+          "type": "group",
+          "details": "Actions automatiques en cas de dépassement des limites de sécurité.",
+          "steps": [
+            {
+              "id": "gts-s2a",
+              "title": "Identifier la cause du déclenchement",
+              "type": "instruction",
+              "details": "Causes types: Survitesse (L12H), surchauffe (L86TXT), vibrations excessives, perte de flamme (L28FD)."
+            },
+            {
+              "id": "gts-s2b",
+              "title": "Constater l'action immédiate",
+              "type": "instruction",
+              "details": "Le circuit maître de protection L4 est désexcité, entraînant une fermeture rapide (<0.5s) des vannes de combustible."
+            },
+            {
+              "id": "gts-s2c",
+              "title": "Vérifier la configuration de sécurité",
+              "type": "instruction",
+              "details": "Les vannes anti-pompage doivent s'ouvrir et les aubes orientables (I.G.V.) se ferment."
+            }
+          ]
+        },
+        {
+          "id": "gts-s3",
+          "title": "Phase 3 : Virage et Refroidissement (Post-Arrêt)",
+          "type": "group",
+          "details": "Séquence indispensable pour éviter la flèche thermique de l'arbre.",
+          "steps": [
+            {
+              "id": "gts-s3a",
+              "title": "Vérifier la lubrification de maintien",
+              "type": "check",
+              "details": "La pompe à huile auxiliaire (88QA) doit démarrer automatiquement sous 95% de vitesse (L14HS)."
+            },
+            {
+              "id": "gts-s3b",
+              "title": "Confirmer la mise au virage",
+              "type": "check",
+              "details": "Le moteur de virage (88TG) doit démarrer lorsque la vitesse descend à environ 48-50 t/min."
+            },
+            {
+              "id": "gts-s3c",
+              "title": "Surveiller la rotation lente",
+              "type": "instruction",
+              "details": "L'arbre est maintenu en rotation à ~120 t/min pour un refroidissement uniforme."
+            },
+            {
+              "id": "gts-s3d",
+              "title": "Noter la durée de la séquence",
+              "type": "instruction",
+              "details": "Le refroidissement doit durer au moins 20 heures et son arrêt est manuel."
+            }
+          ]
+        },
+        {
+          "id": "gts-s4",
+          "title": "Phase 4 : Paramètres et Signaux Clés de l'Arrêt",
+          "type": "group",
+          "details": "Récapitulatif des seuils et actions automatiques.",
+          "steps": [
+            {
+              "id": "gts-s4a",
+              "title": "Vitesse de service (L14HS - 95%)",
+              "type": "instruction",
+              "details": "Action : Démarrage de la pompe à huile auxiliaire 88QA."
+            },
+            {
+              "id": "gts-s4b",
+              "title": "Vitesse de coupure fuel (L14HA - 40-50%)",
+              "type": "instruction",
+              "details": "Action : Fermeture des vannes d'arrêt en mode d'arrêt normal."
+            },
+            {
+              "id": "gts-s4c",
+              "title": "Vitesse de virage (~48 R.P.M.)",
+              "type": "instruction",
+              "details": "Action : Mise en route du moteur de rotation 88TG."
+            },
+            {
+              "id": "gts-s4d",
+              "title": "Surveillance huile (88QE)",
+              "type": "instruction",
+              "details": "Action : La pompe de secours prend le relais en cas de perte de courant alternatif."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-boiler-shutdown",
+      "name": "Arrêt d'une chaudière seule (KCA)",
+      "description": "Procédure d'arrêt d'une seule chaudière (l'autre restant en service) via l'automate KCA, basée sur la Table 3.",
+      "version": "1.0.0",
+      "category": "Arrêt et Maintenance",
+      "steps": [
+        {
+          "id": "sbs-s1",
+          "title": "Phase 1 : Réduction de charge et fermeture des gaz",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sbs-s1a",
+              "title": "a - Commande au système de registre (TTA)",
+              "type": "check",
+              "details": "Détails procédure : L'automate envoie un ordre d'arrêt normal au système de gestion du registre des gaz d'échappement (TTA). Le registre (diverter) commence à se déplacer de la position chaudière vers la position cheminée.\nParamètres critiques:\n- Position intermédiaire du registre : 75 % puis 67 % pour valider la progression."
+            }
+          ]
+        },
+        {
+          "id": "sbs-s2",
+          "title": "Phase 2 : Déclenchement et isolation vapeur",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sbs-s2a",
+              "title": "a - Déclenchement interne et fermeture étanche",
+              "type": "check",
+              "details": "Détails procédure : Une fois le registre suffisamment basculé vers la cheminée, un ordre de déclenchement est activé pour fermer complètement l'admission de chaleur. Simultanément, les vannes d'isolement vapeur sont fermées pour séparer la chaudière du collecteur commun.\nParamètres critiques:\n- Fermeture du registre chaudière à 100 %.\n- Fermeture des vannes d'isolement HP (UV 001) et BP (UV 002).\n- Fermeture des vannes de réchauffage HP (ACO UV 003) et BP (ACO UV 004)."
+            }
+          ]
+        },
+        {
+          "id": "sbs-s3",
+          "title": "Phase 3 : Mise hors service des groupes fonctionnels vapeur",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sbs-s3a",
+              "title": "a - Arrêt des circuits vapeur et contournement (GBP/GHP)",
+              "type": "check",
+              "details": "Détails procédure : L'automate désactive successivement les fonctions liées à la gestion de la vapeur de la chaudière arrêtée. Le contournement BP de la chaudière déclenchée est maintenu fermé pour conserver la chaudière sous pression et température, facilitant ainsi un redémarrage rapide.\nParamètres critiques:\n- Groupe fonctionnel \"Vapeur et contournement BP\" sur OFF.\n- Groupe fonctionnel \"Vapeur et contournement HP\" sur OFF."
+            }
+          ]
+        },
+        {
+          "id": "sbs-s4",
+          "title": "Phase 4 : Arrêt des circuits d'eau et de circulation",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sbs-s4a",
+              "title": "a - Désactivation des pompes et circuits d'eau (FSR/FLB)",
+              "type": "check",
+              "details": "Détails procédure : Une fois la chaudière isolée du cycle vapeur, l'automate arrête les pompes de circulation qui assuraient le mouvement de l'eau dans les évaporateurs.\nParamètres critiques:\n- Groupe fonctionnel \"Circuits HP\" sur OFF.\n- Groupe fonctionnel \"Circuits BP\" sur OFF."
+            }
+          ]
+        },
+        {
+          "id": "sbs-s5",
+          "title": "Information : Gestion de la Turbine à Vapeur (TV)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sbs-s5a",
+              "title": "Ajustement de la charge",
+              "type": "instruction",
+              "details": "Si une chaudière s'arrête, la turbine à vapeur reste en service si la seconde chaudière est opérationnelle. L'automate de régulation de la TV ajuste alors l'ouverture des vannes d'admission pour stabiliser la puissance en fonction du nouveau débit de vapeur disponible."
+            },
+            {
+              "id": "sbs-s5b",
+              "title": "Maintien BP",
+              "type": "instruction",
+              "details": "La vanne d'admission BP de la turbine se repositionne automatiquement pour garder une pression de vapeur BP constante dans le barillet commun, malgré la perte d'une source de production."
+            }
+          ]
+        },
+        {
+          "id": "sbs-s6",
+          "title": "Note de sécurité",
+          "type": "instruction",
+          "details": "Si le registre ne parvient pas à se fermer complètement dans les 40 secondes suivant l'ordre d'arrêt ou de déclenchement, l'automate provoque par sécurité le déclenchement de la Turbine à Gaz (TG) associée."
+        }
+      ]
+    },
+    {
+      "id": "boiler-thermal-isolation",
+      "name": "Isolation Thermique d'une Chaudière",
+      "description": "Procédure d'isolation thermique d'une chaudière, côté gaz et vapeur, suite à un arrêt normal ou un déclenchement.",
+      "version": "1.0.0",
+      "category": "Arrêt et Maintenance",
+      "steps": [
+        {
+          "id": "iso-s1",
+          "title": "Phase 1 : Isolation du côté des Gaz (Système TTA)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "iso-s1a",
+              "title": "a - Basculement du registre (Diverter)",
+              "type": "check",
+              "details": "Détails procédure :\nL'automate envoie un ordre de fermeture au registre d'échappement. Le registre se déplace de la position \"chaudière\" vers la position \"cheminée\".\nParamètres critiques:\n- Positions intermédiaires : La progression est contrôlée par des paliers (75 %, puis 67 %) avant d'atteindre la fermeture complète.\n- Isolation effective : L'isolation est effective lorsque le registre est fermé à 100 % côté chaudière."
+            }
+          ]
+        },
+        {
+          "id": "iso-s2",
+          "title": "Phase 2 : Isolation des circuits Vapeur (VVP et ACO)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "iso-s2a",
+              "title": "a - Fermeture des vannes d'isolement principales (VVP)",
+              "type": "check",
+              "details": "Détails procédure :\nLes vannes d'isolement de vapeur Haute Pression (UV 001) et Basse Pression (UV 002) sont fermées pour séparer physiquement la chaudière du cycle vapeur."
+            },
+            {
+              "id": "iso-s2b",
+              "title": "b - Fermeture des vannes de réchauffage (ACO)",
+              "type": "check",
+              "details": "Détails procédure :\nPour parfaire l'isolation, les vannes de réchauffage HP (UV 003) et BP (UV 004) sont également fermées."
+            }
+          ]
+        },
+        {
+          "id": "iso-s3",
+          "title": "Phase 3 : Gestion du refroidissement et du maintien en pression",
+          "type": "group",
+          "steps": [
+            {
+              "id": "iso-s3a",
+              "title": "a - En cas de déclenchement TV seul",
+              "type": "instruction",
+              "details": "Détails procédure :\nSi la turbine à vapeur déclenche mais que le condenseur reste disponible, le registre de la chaudière prend une position intermédiaire pour limiter la charge thermique sur les bypass sans refroidir brutalement la chaudière."
+            },
+            {
+              "id": "iso-s3b",
+              "title": "b - Maintien opérationnel (arrêt d'une seule chaudière)",
+              "type": "instruction",
+              "details": "Détails procédure :\nLes vannes de contournement BP sont maintenues fermées pour garder la chaudière à l'arrêt sous pression et température, facilitant un redémarrage rapide."
+            },
+            {
+              "id": "iso-s3c",
+              "title": "c - Isolation des auxiliaires",
+              "type": "check",
+              "details": "Détails procédure :\nLes groupes fonctionnels de \"Vapeur et contournement\" (GHP/GBP) ainsi que les circuits de circulation (FSR/FLB) sont mis sur OFF pour stopper tout échange de fluides."
+            }
+          ]
+        },
+        {
+          "id": "iso-s4",
+          "title": "Phase 4 : Paramètres et Sécurités critiques",
+          "type": "group",
+          "steps": [
+            {
+              "id": "iso-s4a",
+              "title": "a - Surveillance du délai de fermeture du registre",
+              "type": "instruction",
+              "details": "Détails procédure :\nSi le registre ne parvient pas à se fermer complètement dans les 40 secondes, la TG associée est automatiquement déclenchée."
+            },
+            {
+              "id": "iso-s4b",
+              "title": "b - Vidange des condensats",
+              "type": "instruction",
+              "details": "Détails procédure :\nLes condensats des tuyauteries de vapeur HP sont collectés et envoyés vers le ballon de détente dès que le pot de purge est rempli pour éviter les coups de bélier thermiques."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-trip-restart",
+      "name": "Redémarrage Après Déclenchement",
+      "description": "Conditions de sécurité et de stabilisation thermique pour ramener le cycle combiné à un état opérationnel après un déclenchement.",
+      "version": "1.0.0",
+      "category": "Analyse et Sécurité",
+      "steps": [
+        {
+          "id": "ptr-s1",
+          "title": "Phase 1 : Conditions de sécurité générale (Armement FSE)",
+          "type": "group",
+          "details": "Pour autoriser la réouverture du registre des gaz, les 10 conditions de sécurité FSE doivent être rétablies et réunies simultanément.",
+          "steps": [
+            {
+              "id": "ptr-s1a",
+              "title": "a - Vérification des conditions FSE",
+              "type": "check",
+              "details": "Les 10 conditions doivent être remplies.\nDétails procédure :\n- Turbine à Gaz (TG) : La TG associée doit être en service et synchronisée au réseau.\n- Pompes alimentaires : Au moins une pompe APH (HP) et une pompe APB (BP) doivent être en service.\n- Pompes d'extraction et circulation : Une pompe CEX (extraction), une pompe FSR (HP) et une pompe FLB (BP) doivent fonctionner avec une pression différentielle (ΔP) correcte.\n- Niveaux des ballons : Les niveaux doivent être détectés aux seuils de gonflement.\n- Pots de condensats : Absence totale d'eau détectée dans les pots de condensats de vapeur de surchauffe HP et BP.\nParamètres critiques:\n- Niveau de démarrage Ballon HP : -475 mm\n- Niveau de démarrage Ballon BP : -580 mm"
+            }
+          ]
+        },
+        {
+          "id": "ptr-s2",
+          "title": "Phase 2 : Disponibilité du contournement (Bypass)",
+          "type": "group",
+          "details": "Le circuit de contournement doit être prêt à évacuer la vapeur vers le condenseur.",
+          "steps": [
+            {
+              "id": "ptr-s2a",
+              "title": "a - Vérification du circuit Bypass",
+              "type": "check",
+              "details": "Le circuit doit être prêt pour permettre la montée en pression sans envoyer de vapeur à la turbine.\nParamètres critiques:\n- Vide condenseur : Pression < 300 mbar\n- Température vapeur surchauffée : > 300 °C\n- Pression d'eau de désurchauffe : > 7 bar (fournie par les pompes CEX)"
+            }
+          ]
+        },
+        {
+          "id": "ptr-s3",
+          "title": "Phase 3 : Cas spécifique - Redémarrage TV seule",
+          "type": "group",
+          "details": "Procédure si seule la turbine à vapeur a déclenché et que le condenseur reste opérationnel.",
+          "steps": [
+            {
+              "id": "ptr-s3a",
+              "title": "a - Maintien en pression des chaudières",
+              "type": "check",
+              "details": "Le circuit de contournement BP est utilisé pour contrôler la pression dans les chaudières, les maintenant prêtes pour un redémarrage rapide.\nParamètres critiques:\n- Pression consigne collecteur BP : 7 bar abs"
+            },
+            {
+              "id": "ptr-s3b",
+              "title": "b - Parallélisme",
+              "type": "instruction",
+              "details": "Le redémarrage de la turbine peut s'effectuer avec les deux chaudières en parallèle si leurs paramètres sont stabilisés."
+            }
+          ]
+        },
+        {
+          "id": "ptr-s4",
+          "title": "Phase 4 : Conditions de couplage (si une chaudière en service)",
+          "type": "group",
+          "details": "Conditions pour coupler une chaudière redémarrée au collecteur commun (si l'autre est déjà en ligne).",
+          "steps": [
+            {
+              "id": "ptr-s4a",
+              "title": "a - Conditions de couplage HP/BP",
+              "type": "check",
+              "details": "Vérifier les conditions avant d'ouvrir les vannes d'isolement.\nParamètres critiques Circuit HP:\n- Température ≥ 450 °C\n- Écart de pression (ΔP) ≤ 2 bars\nParamètres critiques Circuit BP:\n- Température ≥ 175 °C\n- ΔP ≤ 0,5 bar"
+            },
+            {
+              "id": "ptr-s4b",
+              "title": "b - Validation Chimiste",
+              "type": "check",
+              "details": "La disposition finale de la chaudière doit être confirmée par l'avis du chimiste après vérification de la qualité de l'eau."
+            }
+          ]
+        },
+        {
+          "id": "ptr-s5",
+          "title": "Phase 5 : Système de Vapeur Auxiliaire (SVA) et Vide",
+          "type": "group",
+          "details": "Rétablissement de l'étanchéité de la turbine et du vide condenseur.",
+          "steps": [
+            {
+              "id": "sva-s5a",
+              "title": "a - Conditions SVA et Éjecteurs",
+              "type": "check",
+              "details": "La vapeur auxiliaire est nécessaire pour alimenter les labyrinthes et les éjecteurs.\nParamètres critiques SVA:\n- Pression SVA : 7 bars\n- Température SVA : 250 °C\nParamètres critiques Éjecteurs:\n- Démarrage éjecteur de démarrage : 1 bar abs\n- Prise de relais éjecteur d'entretien : 250 mbar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sva-startup",
+      "name": "Mise en Service du Système Vapeur Auxiliaire (SVA)",
+      "description": "Détaille le rôle et la séquence de mise en service du SVA lors d'un redémarrage.",
+      "version": "1.0.0",
+      "category": "Démarrage et Opérations",
+      "steps": [
+        {
+          "id": "sva-s1",
+          "title": "Phase 1 : Rôle et Consommateurs du SVA",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sva-s1a",
+              "title": "Confirmer les 4 fonctions critiques du SVA",
+              "type": "instruction",
+              "details": "Le SVA détend et désurchauffe la vapeur HP pour alimenter :\n- Les labyrinthes d'étanchéité de la TV.\n- Les éjecteurs de vide du condenseur.\n- Le réchauffage de masse de l'eau dans la bâche alimentaire (ADG).\n- La vapeur de dégazage de la bâche alimentaire."
+            }
+          ]
+        },
+        {
+          "id": "sva-s2",
+          "title": "Phase 2 : Provenance de la vapeur au redémarrage",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sva-s2a",
+              "title": "Vérifier la source de vapeur",
+              "type": "check",
+              "details": "Deux scénarios possibles :\n- **Source externe (Etape A)** : La vanne UV 002 est ouverte, fournissant la vapeur immédiatement.\n- **Redémarrage autonome** : Attendre que la pression HP de la première chaudière atteigne environ 40 bar abs."
+            }
+          ]
+        },
+        {
+          "id": "sva-s3",
+          "title": "Phase 3 : Séquence de mise en service des auxiliaires",
+          "type": "group",
+          "details": "S'active une fois la source de vapeur confirmée.",
+          "steps": [
+            {
+              "id": "sva-s3a",
+              "title": "a - Alimentation des étanchéités Turbine",
+              "type": "check",
+              "details": "Les labyrinthes sont alimentés en premier pour 'sceller' la turbine.\nParamètres critiques:\n- Pression SVA : 7 bars\n- Température SVA : 250 °C"
+            },
+            {
+              "id": "sva-s3b",
+              "title": "b - Mise sous vide du condenseur (CVI)",
+              "type": "check",
+              "details": "L'éjecteur de démarrage s'active automatiquement dès que les labyrinthes sont alimentés.\nParamètres critiques:\n- Pression vapeur motrice : 8,7 bar abs"
+            },
+            {
+              "id": "sva-s3c",
+              "title": "c - Prise de relais par l'éjecteur d'entretien",
+              "type": "instruction",
+              "details": "L'éjecteur de démarrage s'arrête lorsque le vide atteint 150 mbar abs, et l'éjecteur d'entretien prend le relais."
+            }
+          ]
+        },
+        {
+          "id": "sva-s4",
+          "title": "Phase 4 : Paramètres critiques et Sécurités",
+          "type": "group",
+          "steps": [
+            {
+              "id": "sva-s4a",
+              "title": "Surveiller les conditions de déclenchement du SVA",
+              "type": "instruction",
+              "details": "Le système se déclenche (fermeture UV 001) si :\n- Pression SVA très haute (PSHH 001).\n- Température SVA > 325 °C (TSHH 002).\n- Pression d'eau de désurchauffe insuffisante."
+            },
+            {
+              "id": "sva-s4b",
+              "title": "Vérifier la régulation de pression",
+              "type": "instruction",
+              "details": "La pression est maintenue constante par les vannes PCV 001 et PCV 002 en mode 'split-range'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boiler-trip-causes",
+      "name": "Déclenchement Chaudière (Causes Communes)",
+      "description": "Analyse des causes de déclenchement (trip) d'une chaudière de récupération, gérées par le système de Sécurité Générale Chaudière (FSE).",
+      "version": "2.1.0",
+      "category": "Analyse et Sécurité",
+      "steps": [
+        {
+          "id": "btc-s1",
+          "title": "1. Rupture des 10 conditions fondamentales de sécurité (FSE)",
+          "type": "group",
+          "details": "Le système FSE provoque un déclenchement immédiat et la fermeture à grande vitesse du registre (diverter) si l'une des 10 conditions suivantes est perdue.",
+          "steps": [
+            {
+              "id": "btc-s1a",
+              "type": "instruction",
+              "title": "Perte de la Turbine à Gaz (TG)",
+              "details": "La TG associée doit être en service et synchronisée au réseau."
+            },
+            {
+              "id": "btc-s1b",
+              "type": "instruction",
+              "title": "Perte des auxiliaires de pompage",
+              "details": "Absence d'au moins une pompe alimentaire HP (APH), une pompe alimentaire BP (APB) ou une pompe d'extraction (CEX) en service."
+            },
+            {
+              "id": "btc-s1c",
+              "type": "instruction",
+              "title": "Défaut de circulation",
+              "details": "Arrêt ou pression différentielle (ΔP) incorrecte sur les pompes de circulation HP (FSR) ou BP (FLB)."
+            },
+            {
+              "id": "btc-s1d",
+              "type": "instruction",
+              "title": "Niveaux de sécurité",
+              "details": "Absence de détection du niveau de gonflement dans les ballons HP (-475 mm) ou BP (-580 mm)."
+            },
+            {
+              "id": "btc-s1e",
+              "type": "instruction",
+              "title": "Protection vapeur",
+              "details": "Présence d'eau détectée dans les pots de condensats de vapeur de surchauffe HP ou BP."
+            }
+          ]
+        },
+        {
+          "id": "btc-s2",
+          "title": "2. Anomalies de niveaux dans les réservoirs (Seuils critiques)",
+          "type": "group",
+          "details": "Des niveaux extrêmes, mesurés par des relais de seuil, déclenchent la chaudière pour protéger les tubes ou la turbine à vapeur.",
+          "steps": [
+            {
+              "id": "btc-s2a",
+              "type": "instruction",
+              "title": "Ballon Haute Pression (HP)",
+              "details": "Déclenchement si le niveau est très haut (NTH > +500 mm) ou très bas (NTB < -675 mm)."
+            },
+            {
+              "id": "btc-s2b",
+              "type": "instruction",
+              "title": "Ballon Basse Pression (BP)",
+              "details": "Déclenchement si le niveau est très haut (NTH > +450 mm) ou très bas (NTB < -750 mm)."
+            },
+            {
+              "id": "btc-s2c",
+              "type": "instruction",
+              "title": "Bâche Alimentaire (ADG)",
+              "details": "Un niveau très haut (LSHH 001 > 2850 mm) provoque le déclenchement des pompes CEX, ce qui entraîne par cascade le déclenchement de la chaudière."
+            },
+            {
+              "id": "btc-s2d",
+              "type": "instruction",
+              "title": "Condenseur",
+              "details": "Un niveau très haut (LSHH 001 > 1000 mm) provoque le déclenchement de la Turbine à Vapeur, ce qui peut mener au déclenchement chaudière si le contournement n'est pas disponible."
+            }
+          ]
+        },
+        {
+          "id": "btc-s3",
+          "title": "3. Défaillances des circuits de vapeur et contournement",
+          "type": "group",
+          "steps": [
+            {
+              "id": "btc-s3a",
+              "type": "instruction",
+              "title": "Indisponibilité du contournement (Bypass)",
+              "details": "Si la turbine à vapeur déclenche et que le contournement est indisponible, la chaudière déclenche."
+            },
+            {
+              "id": "btc-s3b",
+              "type": "instruction",
+              "title": "Défaut d'évents",
+              "details": "Si les évents de sortie chaudière (UV 008) restent fermés plus de 2 minutes alors que le contournement est indisponible."
+            },
+            {
+              "id": "btc-s3c",
+              "type": "instruction",
+              "title": "Pression au condenseur",
+              "details": "Une pression supérieure au seuil maximal (> 300 mbar) rend le contournement indisponible, provoquant le déclenchement des chaudières."
+            }
+          ]
+        },
+        {
+          "id": "btc-s4",
+          "title": "4. Défauts techniques et mécaniques des auxiliaires",
+          "type": "group",
+          "details": "Le déclenchement d'une chaudière peut être la conséquence directe du trip de ses pompes principales.",
+          "steps": [
+            {
+              "id": "btc-s4a",
+              "type": "instruction",
+              "title": "Défaut des pompes de circulation (FSR/FLB)",
+              "details": "Causé par une température de palier trop élevée (> 90 °C), un défaut électrique, ou une pression différentielle trop basse pendant plus de 5 secondes."
+            },
+            {
+              "id": "btc-s4b",
+              "type": "instruction",
+              "title": "Défaut des pompes alimentaires (APH/APB)",
+              "details": "Causé par des vibrations excessives (> 6,3 mm/s), une température d'enroulement moteur trop haute (> 130 °C) ou une pression de refoulement insuffisante."
+            }
+          ]
+        },
+        {
+          "id": "btc-s5",
+          "title": "5. Défaillances des servitudes et sécurité logique",
+          "type": "group",
+          "steps": [
+            {
+              "id": "btc-s5a",
+              "type": "instruction",
+              "title": "Perte des énergies de contrôle",
+              "details": "La défaillance de l'alimentation électrique (48 VCC) ou de l'air de régulation provoque la mise en sécurité (fermeture) des vannes de régulation d'eau, menant à un niveau bas ballon et au déclenchement."
+            },
+            {
+              "id": "btc-s5b",
+              "type": "instruction",
+              "title": "Défaut du registre (Diverter)",
+              "details": "Si après un ordre de fermeture, le registre n'est pas fermé dans les 40 secondes, la Turbine à Gaz associée est alors déclenchée."
+            },
+            {
+              "id": "btc-s5c",
+              "type": "instruction",
+              "title": "Action Manuelle",
+              "details": "Utilisation du bouton poussoir d'arrêt d'urgence de la chaudière en salle de commande."
+            }
+          ]
+        },
+        {
+          "id": "btc-s6",
+          "title": "6. Cause indirecte : Défaillance de la réfrigération principale (CRF)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "btc-s6a",
+              "title": "a - Indisponibilité du contournement (Bypass)",
+              "type": "instruction",
+              "details": "Le circuit CRF assure le refroidissement du condenseur. Si le refroidissement fait défaut (signal CRF US 120/220 'demi-condenseur non réfrigéré'), le système de contournement BP est immédiatement déclaré indisponible ou reçoit un ordre de fermeture forcée.\nConséquence : Sans contournement disponible pour évacuer la vapeur produite, la chaudière ne peut pas rester en service si la turbine à vapeur n'est pas en mesure d'absorber cette vapeur."
+            },
+            {
+              "id": "btc-s6b",
+              "title": "b - Déclenchement par cascade (TV vers Chaudière)",
+              "type": "instruction",
+              "details": "La perte du circuit CRF entraîne une montée rapide de la pression au condenseur. Plusieurs seuils critiques provoquent alors des déclenchements successifs :\n- Pression > 300 mbar : Rend le contournement indisponible.\n- Pression > 900 mbar abs : Provoque le déclenchement des étanchéités turbine.\n- Déclenchement de la Turbine à Vapeur (TV) : Si la TV déclenche à cause d'un manque de vide (causé par un défaut CRF) et que le contournement est indisponible, les registres d'échappement des gaz se ferment et la chaudière déclenche immédiatement pour protéger l'installation."
+            },
+            {
+              "id": "btc-s6c",
+              "title": "c - Conditions de sécurité et d'armement",
+              "type": "instruction",
+              "details": "Bien que le circuit CRF ne figure pas explicitement dans la liste des 10 conditions de sécurité générale (FSE) nécessaires à l'armement initial, il est une condition impérative de disponibilité pour le fonctionnement stabilisé :\n- Réfrigération du condenseur : Au moins un demi-condenseur doit être réfrigéré par le circuit CRF pour autoriser l'ouverture du bypass.\n- Liaison logique : La perte des groupes fonctionnels CRF implique par cascade un déclenchement chaudière ou TV selon les configurations de marche."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crf-pump-startup",
+      "name": "Démarrage Pompe de Réfrigération Principale (CRF)",
+      "description": "Procédure de démarrage d'une pompe de réfrigération principale (101 PO ou 201 PO), basée sur les systèmes CRF, KCA et CFI.",
+      "version": "1.0.0",
+      "category": "Auxiliaires",
+      "steps": [
+        {
+          "id": "crf-s1",
+          "title": "Phase 1 : Préparation et vérification des conditions d'armement",
+          "type": "group",
+          "steps": [
+            {
+              "id": "crf-s1a",
+              "title": "a - Vérification des servitudes et niveaux",
+              "type": "check",
+              "details": "Détails procédure :\nS'assurer de la disponibilité du groupe hydraulique 001 GO qui fournit l'huile de commande nécessaire aux vannes clapets de refoulement. Vérifier que les batardeaux d'aspiration sont retirés et que le bassin est alimenté.\nParamètres critiques:\n- Pression d'huile de commande adéquate (CRF PSLL 301).\n- Niveau du bassin d'aspiration supérieur à -5,00 m (relais de seuil CRF LSL 101).\n- Absence de défaut électrique sur le moteur 101 MO ou 201 MO."
+            },
+            {
+              "id": "crf-s1b",
+              "title": "b - Configuration de la ligne de réfrigération",
+              "type": "check",
+              "details": "Détails procédure :\nVérifier que la vanne d'aspiration manuelle (HV 101/201) est pleine ouverte (fin de course ZSH 101 détectée). S'assurer que la vanne clapet de refoulement (UV 101/201) est initialement fermée."
+            }
+          ]
+        },
+        {
+          "id": "crf-s2",
+          "title": "Phase 2 : Séquence de lancement et démarrage moteur",
+          "type": "group",
+          "steps": [
+            {
+              "id": "crf-s2a",
+              "title": "a - Pré-séquence de filtration (Système CFI)",
+              "type": "check",
+              "details": "Détails procédure :\nL'ordre de démarrage d'une pompe CRF lance automatiquement une séquence de lavage de la grille rotative associée (système CFI). Le moteur de la pompe ne sera mis sous tension que 6 minutes après le début de cette séquence.\nParamètres critiques:\n- Perte de charge sur la grille rotative associée < 200 mm CE (relais CFI LDSHH 192).\n- Grille rotative en position \"non en arrêt\"."
+            },
+            {
+              "id": "crf-s2b",
+              "title": "b - Mise sous tension du moteur",
+              "type": "check",
+              "details": "Détails procédure :\nUne fois les 6 minutes écoulées et les conditions CFI validées, l'automate envoie l'ordre de fermeture du disjoncteur moteur.\nParamètres critiques:\n- Tension d'alimentation moteur : 6,6 kV.\n- Vitesse de rotation nominale : 375 tr/mn."
+            }
+          ]
+        },
+        {
+          "id": "crf-s3",
+          "title": "Phase 3 : Mise en service hydraulique (Ouverture du refoulement)",
+          "type": "group",
+          "steps": [
+            {
+              "id": "crf-s3a",
+              "title": "a - Séquence d'ouverture de la vanne clapet (UV 101/201)",
+              "type": "check",
+              "details": "Détails procédure :\nLa vanne au refoulement s'ouvre automatiquement dès que le moteur démarre. Pour éviter les coups de bélier et assurer un remplissage progressif de la tuyauterie BONNA vers le condenseur, l'ouverture suit trois paliers :\n1. Ouverture rapide de 0 à 30 %.\n2. Maintien en position intermédiaire à 30 %.\n3. Ouverture finale de 30 à 100 %.\nParamètres critiques:\n- Temps de manoeuvre 0 à 30 % : 54 secondes.\n- Temps de maintien à 30 % : 150 secondes.\n- Temps de manoeuvre 30 à 100 % : 126 secondes."
+            }
+          ]
+        },
+        {
+          "id": "crf-s4",
+          "title": "Phase 4 : Surveillance en marche normale et sécurités",
+          "type": "group",
+          "steps": [
+            {
+              "id": "crf-s4a",
+              "title": "a - Paramètres de fonctionnement stabilisé",
+              "type": "check",
+              "details": "Détails procédure :\nUne fois la pompe à 100 % d'ouverture au refoulement, surveiller les paramètres mécaniques et thermiques. Le débit nominal d'une pompe est de 18 100 m3/h.\nParamètres critiques (Seuils de déclenchement/Trip):\n- Température paliers pompe ou moteur : > 90 °C.\n- Température enroulements moteur : > 120 °C.\n- Vibrations butée/paliers : > 4,5 mm/s.\n- Pression différentielle pompe trop faible (après 10s de marche).\n- Niveau bassin très bas : < -5,50 m."
+            },
+            {
+              "id": "crf-s4b",
+              "title": "b - Protection du condenseur",
+              "type": "instruction",
+              "details": "Au moins une pompe CRF doit être en service pour autoriser l'ouverture du contournement (Bypass) turbine vers le condenseur. La perte des deux pompes entraîne l'indisponibilité immédiate du bypass."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crf-cfi-interaction",
+      "name": "Interaction Démarrage CRF-CFI",
+      "description": "Procédure détaillant l'interaction et les verrouillages de sécurité entre le système de filtration (CFI) et le démarrage d'une pompe de réfrigération principale (CRF).",
+      "version": "1.0.0",
+      "category": "Auxiliaires",
+      "steps": [
+        {
+          "id": "cfi-s1",
+          "title": "Phase 1 : Séquence de démarrage automatique",
+          "type": "group",
+          "steps": [
+            {
+              "id": "cfi-s1a",
+              "title": "a - Déclenchement de la séquence CFI",
+              "type": "instruction",
+              "details": "L'ordre de démarrage d'une pompe CRF (101 PO ou 201 PO) lance systématiquement une séquence de démarrage du système de filtration CFI associé, incluant la mise en marche de la grille rotative filtrante et de sa rampe de lavage."
+            },
+            {
+              "id": "cfi-s1b",
+              "title": "b - Temporisation de pré-lavage",
+              "type": "check",
+              "details": "Le moteur de la pompe CRF ne démarre pas immédiatement. Une temporisation est active pour garantir que la filtration est opérationnelle.\nDétails procédure :\nLa séquence de lavage de la grille rotative CFI doit fonctionner pendant 6 minutes avant que la mise sous tension du moteur de la pompe de circulation ne soit autorisée. Ce délai permet de s'assurer que les filtres sont propres.\nParamètres critiques:\n- Délai d'attente avant démarrage moteur CRF : 6 minutes."
+            }
+          ]
+        },
+        {
+          "id": "cfi-s2",
+          "title": "Phase 2 : Conditions de validation et sécurités",
+          "type": "group",
+          "steps": [
+            {
+              "id": "cfi-s2a",
+              "title": "a - Vérification des conditions logiques du CFI",
+              "type": "check",
+              "details": "Pour que l'automate valide le démarrage de la pompe CRF, plusieurs critères du système CFI doivent être réunis.\nDétails procédure :\n- Le système de filtration du bassin d'aspiration doit être en mode 'Automatique'.\n- La grille rotative doit être confirmée comme étant 'non en arrêt'.\nParamètres critiques:\n- Perte de charge grille rotative : < 200 mm CE (seuil d'alarme), < 500 mm CE (seuil de déclenchement)."
+            },
+            {
+              "id": "cfi-s2b",
+              "title": "b - Liaison mécanique et logique",
+              "type": "instruction",
+              "details": "En plus de l'automate, des filtres physiques dits 'filtres à moules' sont installés par le système CFI à l'entrée du condenseur pour compléter la filtration assurée par les grilles rotatives en amont."
+            }
+          ]
+        },
+        {
+          "id": "cfi-s3",
+          "title": "Résumé de la fonction de verrouillage",
+          "type": "instruction",
+          "details": "Le système CFI agit comme un verrou de sécurité : il impose un nettoyage préalable de l'eau d'aspiration et une attente de 6 minutes avant de permettre au moteur de la pompe CRF de s'enclencher, protégeant ainsi les échangeurs du condenseur contre l'encrassement immédiat."
+        }
+      ]
+    },
+    {
+      "id": "operational-handbook",
+      "name": "Manuel de Conduite Opérationnel",
+      "description": "Synthèse des protocoles de régulation et de sécurité des systèmes critiques.",
+      "version": "1.0.0",
+      "category": "Analyse et Sécurité",
+      "steps": [
+        {
+          "id": "op-handbook-cex",
+          "title": "1. Gestion du Cycle Eau d’Extraction (CEX) et Appoint (CAP)",
+          "type": "group",
+          "details": "Le maintien rigoureux du niveau au condenseur est impératif pour garantir la stabilité du cycle thermique et l’intégrité mécanique des pompes d’extraction.",
+          "steps": [
+            {
+              "id": "cex-thresholds",
+              "title": "Protocoles de Niveau Condenseur",
+              "type": "instruction",
+              "details": "La surveillance repose sur les instruments LSHH001 à LSLL001.\n\nInstrument\tRéglage (mm)\tAction Corrective / Impact Opérationnel\n--------------------------------------------------------------------------------\nLSHH001\t\t1000 mm\t\tAlarme + Déclenchement (Trip) TVcc\nLSH004\t\t800 mm\t\tAlarme + Ouverture vanne de décharge LV001 vers bâche tampon\nLSH003\t\t750 mm\t\tAlarme de niveau haut\nLSH002\t\t700 mm\t\tFermeture de la vanne de décharge LV001\nLSH001\t\t630 mm\t\tFermeture vannes d'appoint normal (LCV001) et rapide (UV001)\nNominal\t\t610 mm\t\tNiveau de travail (Set-point)\nLSL001\t\t580 mm\t\tOuverture vanne d'appoint normal CAP LCV001\nLSL002\t\t530 mm\t\tOuverture vanne d'appoint rapide CAP UV001\nLSL003\t\t370 mm\t\tAlarme + Interdiction de démarrage des pompes CEX\nLSLL001\t\t240 mm\t\tAlarme + Déclenchement (Trip) de la pompe CEX en service\n\nAnalyse technique : Le seuil de 370 mm constitue une barrière de sécurité active. En deçà, la charge hydrostatique est insuffisante pour prévenir le vortex."
+            },
+            {
+              "id": "cex-pump-logic",
+              "title": "Logique de Commande des Pompes CEX (101PO/102PO)",
+              "type": "instruction",
+              "details": "Conditions de Démarrage :\n- Absence de défaut électrique ET Niveau condenseur > 370 mm.\n\nConditions de Déclenchement (Trip) :\n- Niveau condenseur très bas < 240 mm.\n- Niveau bâche alimentaire (ADG) très haut > 2850 mm.\n- Vibration très haute (VSHH) > 4,5 mm/s.\n- Température palier très haute (TSHH103) > 90°C (Alarme à 80°C).\n- Température enroulement moteur très haute (TSHH 105/106/107) > 130°C (Alarme à 120°C).\n- Vanne de refoulement non ouverte après 1 min de marche ou fermée pendant plus de 5 s."
+            },
+            {
+              "id": "cex-cap-logic",
+              "title": "Gestion de la Bâche Tampon (CAP)",
+              "type": "instruction",
+              "details": "Le stockage intermédiaire est régulé pour compenser les variations du cycle :\n\n- LSHH001 (3070 mm) : Alarme + verrouillage de la vanne d'appoint SER LCV001/LCV002.\n- Consigne (2210 mm) : Fermeture des vannes d'appoint.\n- LSLL001 (750 mm) : Alarme niveau très bas (risque de rupture d'appoint)."
+            }
+          ]
+        },
+        {
+          "id": "op-handbook-adg",
+          "title": "2. Préchauffage et Stockage : Systèmes FBP et ADG",
+          "type": "group",
+          "details": "La maîtrise des paramètres de la bâche alimentaire (ADG) est critique pour l'élimination de l'oxygène (dégazage) et la préparation thermique de l'eau alimentaire.",
+          "steps": [
+            {
+              "id": "adg-fbp-pump",
+              "title": "Pompage FBP (101PO/201PO)",
+              "type": "instruction",
+              "details": "Démarrage :\n- Groupe en service ET vanne d'isolement réchauffeur UV001 ouverte ET au moins une pompe CEX en service.\n\nDéclenchement :\n- Pression différentielle trop basse (PDSLL002).\n- Température palier (TSHH104/108) ou corps de pompe (TSHH105) excessive.\n- Arrêt des deux pompes CEX (temporisation de 5 s)."
+            },
+            {
+              "id": "adg-regulation",
+              "title": "Régulation de la Bâche Alimentaire (ADG)",
+              "type": "instruction",
+              "details": "L'échelle d'intervention sur l'ADG corrèle les niveaux aux organes de réglage :\n\n- 2850 mm (LSHH001) : Déclenchement pompes CEX + fermeture vannes isolement UV001/UV002.\n- 2720 mm (LSH003) : Fermeture vanne de régulation LCV001.\n- 2630 mm (LSH002) : Ouverture vanne de trop-plein UV006.\n- 2550 mm (LSH001) : Fermeture clapet assisté de soutirage UV007/UV008.\n- 2430 mm (LSL002) : Fermeture vanne de chauffage de masse UV003 + Fermeture vanne de trop-plein UV006.\n- 1290 mm (LSL001) : Interdiction de démarrage des pompes alimentaires HP/BP.\n- 530 mm (LSLL001) : Déclenchement des pompes alimentaires HP/BP."
+            }
+          ]
+        },
+        {
+          "id": "op-handbook-aph-apb",
+          "title": "3. Pompage Eau Alimentaire (APH & APB)",
+          "type": "group",
+          "details": "Gestion du pompage haute et basse pression.",
+          "steps": [
+            {
+              "id": "aph-apb-protection",
+              "title": "Conditions de Démarrage et Protection Flux",
+              "type": "instruction",
+              "details": "Démarrage : Niveau ADG > 1290 mm ET ouverture des vannes d'aspiration.\n\nTrip APH : Débit pompe très haut > 225 t/h pendant 10 s.\nTrip APB : Débit pompe très haut > 110 t/h pendant 15 s."
+            },
+            {
+              "id": "aph-monitoring",
+              "title": "Surveillance Thermique et Vibratoire (APH)",
+              "type": "instruction",
+              "details": "Désignation\t\tAlarme\t\tTrip (Déclenchement)\n--------------------------------------------------------------------------------\nTempérature Butée Pompe\t80°C\t\t90°C\nTempérature Palier Pompe\t90°C\t\t100°C\nTempérature Palier CA Moteur\t80°C\t\t95°C\nTempérature Enroulement\t120°C\t\t130°C\nVibrations Butées/Paliers\t4,2 mm/s\t6,3 mm/s (t=5s)"
+            },
+            {
+              "id": "aph-apb-discharge-protection",
+              "title": "Protection du Refoulement (UV101)",
+              "type": "instruction",
+              "details": "Pour APH et APB, la vanne UV101 se ferme immédiatement en cas de :\n\n1. Dévirage pompe (détection de rotation inverse).\n2. Déclenchement du groupe ou du sous-groupe associé.\n3. Pression de refoulement insuffisante (90 bar pour APH / 13 bar pour APB)."
+            }
+          ]
+        },
+        {
+          "id": "op-handbook-fsr-flb",
+          "title": "4. Circuits Eau/Vapeur : Systèmes FSR (HP) et FLB (BP)",
+          "type": "group",
+          "details": "La stabilité des ballons prévient les chocs hydrauliques dans les lignes de vapeur.",
+          "steps": [
+            {
+              "id": "fsr-flb-levels",
+              "title": "Paramètres de Niveau et Sécurité Chaudière",
+              "type": "instruction",
+              "details": "HP (FSR) :\n- +500 mm : Trip Chaudière.\n- -475 mm : Niveau de gonflement (Autorisation alimentation).\n- -675 mm : Trip Chaudière + Arrêt pompes circulation HP.\n\nBP (FLB) :\n- +450 mm : Trip Chaudière.\n- -575 mm : Niveau de gonflement.\n- -750 mm : Trip Chaudière + Arrêt pompes circulation BP."
+            },
+            {
+              "id": "fsr-flb-purge",
+              "title": "Logiques de Purge et d'Évent",
+              "type": "instruction",
+              "details": "- Purge Intermittente (UV007) : Ouverture si Mémoire sous-groupe = ON ET Niveau réservoir haut (+450 mm HP / +350 mm BP). Fermeture après temporisation de 20 s si le niveau n'est plus haut.\n- Vanne de Purge (UV010) : Ouverture si Mémoire sous-groupe = ON ET Détection d'eau pot de condensats (LSH010). Maintien de l'ouverture pendant 15 min. Fermeture automatique après 10 s d'absence de détection.\n- Vanne d'Évent Surchauffeur (UV008) : Ouverture conditionnée par l'absence d'eau (LSL010), la turbine à gaz en service et le by-pass HP indisponible."
+            }
+          ]
+        },
+        {
+          "id": "op-handbook-vvp",
+          "title": "5. Protection de la Turbine (VVP & Vibrations)",
+          "type": "group",
+          "details": "Protocoles de protection de la turbine à vapeur.",
+          "steps": [
+            {
+              "id": "vvp-logic",
+              "title": "Vannes d'Isolement CR1 (Admission VVP)",
+              "type": "instruction",
+              "details": "L'autorisation d'ouverture de l'isolement HP (UV001) et BP (UV002) repose sur une logique de protection contre les chocs thermiques.\n\nVanne HP (UV001) :\n- 1er Cas : Vanne isolement CR2 fermée ET ΔP < 10 bar ET Vanne réchauffage ACO UCV003 ouverte.\n- 2ème Cas : Vanne isolement CR2 ouverte ET Température vapeur HP > 450°C ET ΔP < 2 bar ET Température de saturation NON détectée ET Vanne réchauffage ACO UCV003 ouverte.\n\nVanne BP (UV002) :\n- 1er Cas : Vanne isolement CR2 fermée ET ΔP < 4 bar ET Vanne réchauffage ACO UCV004 ouverte.\n- 2ème Cas : Vanne isolement CR2 ouverte ET Température vapeur BP > 175°C ET ΔP < 0,5 bar ET Vanne réchauffage ACO UCV004 ouverte."
+            },
+            {
+              "id": "vvp-vibrations",
+              "title": "Limites de Vibration d'Arbre",
+              "type": "instruction",
+              "details": "Composant\t\tAlarme (µm)\t\tDéclenchement / Trip (µm)\n--------------------------------------------------------------------------------\nCorps HP\t\t75 µm\t\t100 µm\nCorps BP\t\t100 µm\t\t130 µm\nAlternateur (ALTR)\t165 µm\t\t260 µm"
+            },
+            {
+              "id": "vvp-safety-summary",
+              "title": "Synthèse de Mise en Sécurité",
+              "type": "instruction",
+              "details": "La mise en sécurité totale est déclenchée par :\n1. Trip TVcc : Niveau condenseur > 1000 mm OU Vibrations d'arbre.\n2. Trip Chaudière : Niveaux extrêmes ballons HP/BP OU Perte des pompes alimentaires HP/BP.\n3. Protection Groupes : Dévirage pompe OU Débit excessif (APH > 225 t/h ; APB > 110 t/h)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  
+      
